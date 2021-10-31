@@ -1,16 +1,15 @@
 *[Last edited for v2.0.0]*
 
-# Configuration
 *This script assumes a working directory where linux-autosetup.sh is located.*
 
-Configuration files should be located in the ./config directory. Your download may come with premade config files that you can use as guidelines for setting up your own. Since they are sourced into the main script, note that they can be treated as normal Bash scripts.
+Configuration files should be located in the ./config directory. Your download may come with premade config files that you can use as guidelines for setting up your own. Note that they can be treated as normal Bash scripts, since they are sourced into the main script.
 
-## Creating a Config File
+# Creating a Config File
 You can make a config file from scratch or copy from one of the examples in the link above and place it in the config folder. The sections below describe what and how you can add to the config file.  
 
 Config files are read as as actual Bash scripts, so you can add a .sh extension to your file if you'd like it to automatically recognize the syntax - this is not required, though.  
 
-## Configuration Options
+# Configuration Options
 With the exception of ```DEFAULT_APP_INSTALL_COMMAND```, all configuration options have proper fallbacks and are completely optional to include in your config.
 
 
@@ -32,7 +31,7 @@ Miscellaneous Config Options:
 - ```DUMP_DIR``` fallbacks to ```"./dump"```. This tells the script where to dump old backups.  
 ```"$HOME/.local/share/Trash/files/linux-autosetup/dump"``` is a viable alternative path if dumping to Trash is preferred.
 
-## Adding Apps
+# Adding Apps
 App objects can be initialized by using the following command in the config file:  
 ```App "app_name" "install_command" "backup_type" "backup_path1" "backup_path2" ...```
 **The only required parameter is ```"app_name"```. All other parameters can be omitted, or skipped by using an empty string ```""```.
@@ -51,7 +50,7 @@ App objects can be initialized by using the following command in the config file
 - ```"backup_path#"``` - backup source paths associated with the app. Each app can have as many backup sources as desired (until Bash's function argument limit is hit).  
 *Tip: ```$HOME``` can be used as a shortcut to the user home directory; note that ```~/``` will not work.*
 
-## Adding Archives
+# Adding Archives
 Archives are similar to apps, but focus more on files rather than dealing with things like app installation processes. Archive objects can be initialized by the following command:  
 ```Archive "archive_name" "backup_type" "backup_path1" "backup_path2" ...```
 
@@ -59,7 +58,7 @@ Archives are similar to apps, but focus more on files rather than dealing with t
 - ```"backup_type"``` - method of archival used for creating and extracting archive. There are three valid options: ```"COPY"```, ```"COMPRESS"```, and ```"ENCRYPT"```. Each reference the archiveCopy, archiveCompress, and archiveEncrypt functions, respectively (including their De-archive equivalents), which can be modified in the config. This script defaults to compressing to .xz and using .gpg symmetric encryption.
 - ```"backup_path#"``` - backup source paths associated with the archive.
 
-## Adding App Groups and Archive Groups
+# Adding App Groups and Archive Groups
 App and archive groups let users categorize apps and archives for different use-cases. For example, a user might want to install and back up gaming stuff on their main pc, but don't need it on their laptop.
 
 App groups can be set with the following format:  
@@ -90,7 +89,7 @@ archiveGroups=(
 - ```app_group_name```/```archive_group_name``` - names shouldn't overlap with each other or other apps and archives. A suggestion would be to capitalize group names to avoid this issue. Names are also limited to the naming scheme of apps (no special characters, no spaces).
 - Adding to groups - Apps and app groups can be nested in appGroups, while archives and archive groups can be nested in archiveGroups.
 
-## Event Functions
+# Event Functions
 It's recommended that you have at least some knowledge in Bash or programming in general before attempting to use these functions.
 
 - ```on____``` functions - e.g ```onInstallApps```; these functions are initially empty. Users can utilize these functions to easily inject code they want to run at certain events. ```onInstallApps``` runs right before the autosetup begins installing apps, for example, while ```onBackupArchivesFinish``` will run after the autosetup finishes creating archive backups.  
