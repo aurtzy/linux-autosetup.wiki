@@ -37,4 +37,18 @@ Miscellaneous Config Options:
 - ```DUMP_DIR``` fallbacks to ```"./dump"```. This tells the script where to dump old backups.  
 ```"$HOME/.local/share/Trash/files/linux-autosetup/dump"``` is a viable alternative path if dumping to Trash is preferred.
 
+## Adding Apps
+App objects can be initialized by using the following command in the config file:  
+```App "appname" "install_command" "backup_type:COPY,HARDLINK" "backup_path1" "backup_path2" ...```
+
+**The only required parameter is ```"appname"```. All other parameters can be omitted, or skipped by using an empty string ```""```.
+
+- ```"appname"``` - name of the app. This can be anything that does not have special characters or spaces, which also means that the quotes are not required. This is the string used as substitution for ```$app```, however, so be sure to provide the correct name if it is used for any commands (e.g ```apt install github-desktop``` might come from ```apt install "$app"```, ```App github-desktop```).
+- ```"install_command"``` - installation command used when installing app. If empty, the app defaults to ```DEFAULT_APP_INSTALL_COMMAND```. This string is evaluated as an actual command, so users can put virtually anything in this parameter, including calling script functions like appname.install (may be useful for things like making sure certain dependencies are installed before another command). The following are some script functions that may be of interest:
+  - ```appname.install``` or ```
+
+## Adding Archives
+
+## Adding App Groups and Archive Groups
+
 ## Event Functions
