@@ -1,3 +1,5 @@
+*[Last edited for v2.0.0]*
+
 # Requirements
 - Bash 5.0.17+ (Older versions may also work, but this is not guaranteed)
 - A Linux distribution
