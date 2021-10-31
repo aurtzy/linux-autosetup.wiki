@@ -22,10 +22,10 @@ With the exception of ```DEFAULT_APP_INSTALL_COMMAND```, all configuration optio
 App Config Options:  
 - ```APP_BACKUP_DIR``` defaults to ```"./app-backups"```. This tells the script where the application backups should be located.
 - ```APP_INSTALL_BACKUPS``` is ```""``` as a fallback. This tells the script whether or not it should prompt the user when installing app backups.  
-```""``` gives another pre-prompt for the user to choose one of the following:  
-```"-1"``` - never install backups.  
-```"1"``` - always install backups.  
-```"0"``` or otherwise - prompt user to install backups for every app with backups detected.
+```""``` gives another pre-prompt for the user to choose one of the following:
+  - ```"-1"``` - never install backups.
+  - ```"1"``` - always install backups.
+  - ```"0"``` or otherwise - prompt user to install backups for every app with backups detected.
 - ```DEFAULT_APP_BACKUP_TYPE``` defaults to ```"COPY"```. This is the default backup type used for apps that do not have a specified backup type. See the entry on ```"backupType"``` in [Adding Apps](#adding-apps) for more information on this option.
 - ```DEFAULT_APP_INSTALL_COMMAND``` should be set by the user. This is the default command used when the install_command parameter is omitted. See more information on how this can be set up in [Adding Apps](#adding-apps).
 
@@ -39,15 +39,23 @@ Miscellaneous Config Options:
 
 ## Adding Apps
 App objects can be initialized by using the following command in the config file:  
-```App "appname" "install_command" "backup_type:COPY,HARDLINK" "backup_path1" "backup_path2" ...```
+```App "app_name" "install_command" "backup_type:COPY,HARDLINK" "backup_path1" "backup_path2" ...```
+**The only required parameter is ```"app_name"```. All other parameters can be omitted, or skipped by using an empty string ```""```.
 
-**The only required parameter is ```"appname"```. All other parameters can be omitted, or skipped by using an empty string ```""```.
-
-- ```"appname"``` - name of the app. This can be anything that does not have special characters or spaces, which also means that the quotes are not required. This is the string used as substitution for ```$app```, however, so be sure to provide the correct name if it is used for any commands (e.g ```apt install github-desktop``` might come from ```apt install "$app"```, ```App github-desktop```).
+- ```"app_name"``` - name of the app. This can be anything that does not have special characters or spaces, which also means that the quotes are not required. This is the string used as substitution for ```$app```, however, so be sure to provide the correct name if it is used for any commands (e.g ```apt install github-desktop``` might come from ```apt install "$app"```, ```App github-desktop```).
 - ```"install_command"``` - installation command used when installing app. If empty, the app defaults to ```DEFAULT_APP_INSTALL_COMMAND```. This string is evaluated as an actual command, so users can put virtually anything in this parameter, including calling script functions like appname.install (may be useful for things like making sure certain dependencies are installed before another command). The following are some script functions that may be of interest:
-  - ```appname.install``` or ```
+  - ```app_name.install``` or ```app_group_name.install``` - performs installation of the specified.
+  - ```app_name.installBackups``` - performs installation of only the backups of an app.
+  - ```app_name.backup``` or ```app_group_name.install``` - performs backup of the specified.
+
+  ***Tips:** if certain commands have to be run as a normal user (e.g ```yay```), prepend it with ```sudo -u $SUDO_USER``` since the script is run as root. If you want to shorten repetitive commands, consider using substitution with a variable in the config (e.g ```yay="sudo -u $SUDO_USER yay"``` ... ```App someapp "$yay someapp" ...```). Note that ```alias``` will not work here.*
+- ```"backup_type"``` - what method to use when backing up apps. There are two valid options: ```"COPY"``` and ```"HARDLINK"```. ```"COPY"``` uses the traditional method of backing up by copying files, while ```"HARDLINK"``` creates hard-links. The latter saves space, but has limitations that should be recognized before using this backup type.
+- ```"backup_path#"``` - backup source paths associated with the app. Each app can have as many backup sources as desired (until Bash's function argument limit is hit). ```$HOME``` can be used as a shortcut to the user home directory; note that ```~/``` will not work.
 
 ## Adding Archives
+Archives are similar to apps, but focus more on files rather than dealing with things like app installation processes. Archive objects can be initialized by the following command:  
+```Archive "archive_name" "backup_type:COPY,COMPRESS,ENCRYPT" "backup_path1" "backup_path2" ...```
+
 
 ## Adding App Groups and Archive Groups
 
