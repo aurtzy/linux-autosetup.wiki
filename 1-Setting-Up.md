@@ -50,7 +50,10 @@ App objects can be initialized by using the following command in the config file
   - ```app_name.installBackups``` - performs installation of only the backups of an app.
   - ```app_name.backup``` or ```app_group_name.install``` - performs backup of the specified.
 
-  ***Tips:** if certain commands have to be run as a normal user (e.g ```yay```), prepend it with ```sudo -u $SUDO_USER``` since the script is run as root. If you want to shorten repetitive commands, consider using substitution with a variable in the config (e.g ```yay="sudo -u $SUDO_USER yay"``` ... ```App someapp "$yay someapp" ...```). Note that ```alias``` will not work here.*
+  ***Tips:***
+  - *If certain commands have to be run as a normal user (e.g ```yay```), prepend it with ```sudo -u $SUDO_USER``` since the script is run as root. If you want to shorten repetitive commands, consider using substitution with a variable in the config (e.g ```yay="sudo -u $SUDO_USER yay"``` ... ```App someapp "$yay someapp" ...```). Note that ```alias``` will not work here.*
+  - *Often times package managers will prompt users to confirm installs, which the user might not want. This is something that has to be handled on the user-end, however the next bullet will provide some examples that may be of use.*
+  - Here are some examples of substitutions I've used: ```flatpak="sudo -u $SUDO_USER flatpak -y --noninteractive"``` ```yay="sudo -u $SUDO_USER yay --noconfirm"```
 - ```"backup_type"``` - what method to use when backing up apps. There are two valid options: ```"COPY"``` and ```"HARDLINK"```. ```"COPY"``` uses the traditional method of backing up by copying files, while ```"HARDLINK"``` creates hard-links. The latter saves space, but has limitations that should be recognized before using this backup type.
 - ```"backup_path#"``` - backup source paths associated with the app. Each app can have as many backup sources as desired (until Bash's function argument limit is hit).  
 *Tip: ```$HOME``` can be used as a shortcut to the user home directory; note that ```~/``` will not work.*
