@@ -2,16 +2,13 @@
 
 *This script assumes a working directory where linux-autosetup.sh is located.*
 
-Configuration files should be located in the ./config directory. Your download may come with premade config files that you can use as guidelines for setting up your own. Note that they can be treated as normal Bash scripts, since they are sourced into the main script.
-
 # Creating a Config File
-You can make a config file from scratch or copy from one of the examples in the link above and place it in the config folder. The sections below describe what and how you can add to the config file.  
+Configuration files should be located in the ./config directory. This script provides a few [examples](../../tree/stable/linux-autosetup/config) that may be useful for making your own, notable a template file if you'd like to start from scratch. The sections below describe what and how you can configure.  
 
-Config files are read as as actual Bash scripts, so you can add a .sh extension to your file if you'd like it to automatically recognize the syntax - this is not required, though.  
+Note that conig files are read as as actual Bash scripts, so you can add a .sh extension to your file if you'd like it to automatically recognize the syntax - this is not required, though.  
 
 # Configuration Options
 With the exception of ```DEFAULT_APP_INSTALL_COMMAND```, all configuration options have proper fallbacks and are completely optional to include in your config.
-
 
 App Config Options:  
 - ```APP_BACKUP_DIR``` defaults to ```"./app-backups"```. This tells the script where the application backups should be located.
