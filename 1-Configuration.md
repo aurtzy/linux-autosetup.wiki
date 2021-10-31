@@ -1,11 +1,9 @@
 *[Last edited for v2.0.0]*
 
-*This script assumes a working directory where linux-autosetup.sh is located.*
-
 # Creating a Config File
 Configuration files should be located in the ./config directory. This script provides a few [examples](../../tree/stable/linux-autosetup/config) that may be useful for making your own, notable a template file if you'd like to start from scratch. The sections below describe what and how you can configure.  
 
-Note that conig files are read as as actual Bash scripts, so you can add a .sh extension to your file if you'd like it to automatically recognize the syntax - this is not required, though.  
+Note that conig files are read as as actual Bash scripts, so you can add a .sh extension to your file if you'd like it to automatically recognize the syntax - this is not required, though.
 
 # Configuration Options
 With the exception of ```DEFAULT_APP_INSTALL_COMMAND```, all configuration options have proper fallbacks and are completely optional to include in your config.
@@ -27,6 +25,8 @@ Archive Config Options:
 Miscellaneous Config Options:  
 - ```DUMP_DIR``` defaults to ```"./dump"```. This tells the script where to dump old backups.  
 ```"$HOME/.local/share/Trash/files/linux-autosetup/dump"``` is a viable alternative path if dumping to Trash is preferred.
+
+If there is an option you would like to configure that was not shown here, there is a chance it may exist in the main script file. in the ```CONFIGURABLE VARIABLES``` section.
 
 # Adding Apps
 App objects can be initialized by using the following command in the config file:  
