@@ -93,3 +93,13 @@ archiveGroups=(
 - Adding to groups - Apps and app groups can be nested in appGroups, while archives and archive groups can be nested in archiveGroups.
 
 ## Event Functions
+It's recommended that you have at least some knowledge in Bash or programming in general before attempting to use these functions.
+
+- ```on____``` functions - e.g ```onInstallApps```; these functions are initially empty. Users can utilize these functions to easily inject code they want to run at certain events. ```onInstallApps``` runs right before the autosetup begins installing apps, for example, while ```onBackupArchivesFinish``` will run after the autosetup finishes creating archive backups.  
+One particular use-case would be running an update with the package manager before installing apps using ```onInstallApps```.
+- ```archive___``` functions - e.g ```archiveCopy```; these functions have fallbacks. The template config shows these defaults if the user is interested in using these functions and would like a guide.
+  - Copy methods default to a tarball.
+  - Compression methods default to tar.xz compression.
+  - Encryption methods default to tar.xz compression and .gpg symmetric encryption. Please note that I found setting up .gpg encryption to be particularly finnicky due to acting differently from being used in a script (for some reason), which is something to keep in mind in case the same issue arises for you.
+
+  Please feel free to contact me if you think the defaults should be something else, especially if there is a better method to this odd gpg encryption "workaround" which also currently does not prompt for password confirmation...
