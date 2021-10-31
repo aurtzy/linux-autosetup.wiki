@@ -2,6 +2,8 @@
 
 Open a terminal in the linux-autosetup directory and run ```bash linux-autosetup.sh```. It will prompt you to run with root priviliges if it is not run as root.
 
+## Options
+
 ```bash linux-autosetup.sh --help``` provides some useful information on what options you can run it with:
 ```
 Usage:
