@@ -26,12 +26,12 @@ App Config Options:
   - ```"-1"``` - never install backups.
   - ```"1"``` - always install backups.
   - ```"0"``` or otherwise - prompt user to install backups for every app with backups detected.
-- ```DEFAULT_APP_BACKUP_TYPE``` defaults to ```"COPY"```. This is the default backup type used for apps that do not have a specified backup type. See the entry on ```"backupType"``` in [Adding Apps](#adding-apps) for more information on this option.
+- ```DEFAULT_APP_BACKUP_TYPE``` defaults to ```"COPY"```. This is the default backup type used for apps that do not have a specified backup type. See the entry on ```"backup_type"``` in [Adding Apps](#adding-apps) for more information on this option.
 - ```DEFAULT_APP_INSTALL_COMMAND``` should be set by the user. This is the default command used when the install_command parameter is omitted. See more information on how this can be set up in [Adding Apps](#adding-apps).
 
 Archive Config Options:  
 - ```ARCHIVE_BACKUP_DIR``` defaults to ```"./archives"```. This indicates where archives should be located.
-- ```DEFAULT_ARCHIVE_BACKUP_TYPE``` defaults to ```"COPY"```. This is the default backup type used for archives that do not have a specified backup type. See the entry on ```backupType``` in [Adding Archives](#adding-archives) for more information on this option.
+- ```DEFAULT_ARCHIVE_BACKUP_TYPE``` defaults to ```"COPY"```. This is the default backup type used for archives that do not have a specified backup type. See the entry on ```"backup_type"``` in [Adding Archives](#adding-archives) for more information on this option.
 
 Miscellaneous Config Options:  
 - ```DUMP_DIR``` fallbacks to ```"./dump"```. This tells the script where to dump old backups.  
