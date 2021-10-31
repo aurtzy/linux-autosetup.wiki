@@ -39,10 +39,10 @@ Miscellaneous Config Options:
 
 ## Adding Apps
 App objects can be initialized by using the following command in the config file:  
-```App "app_name" "install_command" "backup_type:COPY,HARDLINK" "backup_path1" "backup_path2" ...```
+```App "app_name" "install_command" "backup_type" "backup_path1" "backup_path2" ...```
 **The only required parameter is ```"app_name"```. All other parameters can be omitted, or skipped by using an empty string ```""```.
 
-- ```"app_name"``` - name of the app. This can be anything that does not have special characters or spaces, which also means that the quotes are not required. This is the string used as substitution for ```$app```, however, so be sure to provide the correct name if it is used for any commands (e.g ```apt install github-desktop``` might come from ```apt install "$app"```, ```App github-desktop```).
+- ```"app_name"``` - name of the app. This can be anything that does not have special characters or spaces, which also means that the quotes are not required, and the name should be unique, not overlapping with any other app names. This is the string used as substitution for ```$app```, however, so be sure to provide the correct name if it is used for any commands (e.g ```apt install github-desktop``` might come from ```apt install "$app"```, ```App github-desktop```).
 - ```"install_command"``` - installation command used when installing app. If empty, the app defaults to ```DEFAULT_APP_INSTALL_COMMAND```. This string is evaluated as an actual command, so users can put virtually anything in this parameter, including calling script functions like appname.install (may be useful for things like making sure certain dependencies are installed before another command). The following are some script functions that may be of interest:
   - ```app_name.install``` or ```app_group_name.install``` - performs installation of the specified.
   - ```app_name.installBackups``` - performs installation of only the backups of an app.
@@ -50,12 +50,16 @@ App objects can be initialized by using the following command in the config file
 
   ***Tips:** if certain commands have to be run as a normal user (e.g ```yay```), prepend it with ```sudo -u $SUDO_USER``` since the script is run as root. If you want to shorten repetitive commands, consider using substitution with a variable in the config (e.g ```yay="sudo -u $SUDO_USER yay"``` ... ```App someapp "$yay someapp" ...```). Note that ```alias``` will not work here.*
 - ```"backup_type"``` - what method to use when backing up apps. There are two valid options: ```"COPY"``` and ```"HARDLINK"```. ```"COPY"``` uses the traditional method of backing up by copying files, while ```"HARDLINK"``` creates hard-links. The latter saves space, but has limitations that should be recognized before using this backup type.
-- ```"backup_path#"``` - backup source paths associated with the app. Each app can have as many backup sources as desired (until Bash's function argument limit is hit). ```$HOME``` can be used as a shortcut to the user home directory; note that ```~/``` will not work.
+- ```"backup_path#"``` - backup source paths associated with the app. Each app can have as many backup sources as desired (until Bash's function argument limit is hit).  
+*Tip: ```$HOME``` can be used as a shortcut to the user home directory; note that ```~/``` will not work.*
 
 ## Adding Archives
 Archives are similar to apps, but focus more on files rather than dealing with things like app installation processes. Archive objects can be initialized by the following command:  
-```Archive "archive_name" "backup_type:COPY,COMPRESS,ENCRYPT" "backup_path1" "backup_path2" ...```
+```Archive "archive_name" "backup_type" "backup_path1" "backup_path2" ...```
 
+- ```"archive_name"``` - name of the archive. The same naming rules apply as setting an ```"app_name"```. Archive names cannot overlap with app names.
+- ```"backup_type"``` - method of archival used for creating and extracting archive. There are three valid options: ```"COPY"```, ```"COMPRESS"```, and ```"ENCRYPT"```. Each reference the archiveCopy, archiveCompress, and archiveEncrypt functions, respectively (including their De-archive equivalents), which can be modified in the config. This script defaults to compressing to .xz and using .gpg symmetric encryption.
+- ```"backup_path#"``` - backup source paths associated with the archive.
 
 ## Adding App Groups and Archive Groups
 
