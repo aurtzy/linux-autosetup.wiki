@@ -27,7 +27,7 @@ App Config Options:
   - ```"1"``` - always install backups.
   - ```"0"``` or otherwise - prompt user to install backups for every app with backups detected.
 - ```DEFAULT_APP_BACKUP_TYPE``` defaults to ```"COPY"```. This is the default backup type used for apps that do not have a specified backup type. See the entry on ```"backup_type"``` in [Adding Apps](#adding-apps) for more information on this option.
-- ```DEFAULT_APP_INSTALL_COMMAND``` should be set by the user. This is the default command used when the install_command parameter is omitted. See more information on how this can be set up in [Adding Apps](#adding-apps).
+- ```DEFAULT_APP_INSTALL_COMMAND``` should be set by the user. This is the default command used when the install_command parameter is omitted. See more information on how this can be set up in the ```"install_command"``` entry of [Adding Apps](#adding-apps).
 
 Archive Config Options:  
 - ```ARCHIVE_BACKUP_DIR``` defaults to ```"./archives"```. This indicates where archives should be located.
