@@ -62,5 +62,34 @@ Archives are similar to apps, but focus more on files rather than dealing with t
 - ```"backup_path#"``` - backup source paths associated with the archive.
 
 ## Adding App Groups and Archive Groups
+App and archive groups let users categorize apps and archives for different use-cases. For example, a user might want to install and back up gaming stuff on their main pc, but don't need it on their laptop.
+
+App groups can be set with the following format:  
+```
+appGroups=(
+    [app_group_name1]="
+        app_name1
+        app_group_name2
+        app_name2
+    "
+    [app_group_name2]="
+        app_name2
+        app_name3
+    "
+)
+```  
+Similarly, archive groups require setting to the ```archiveGroups``` array:  
+```
+archiveGroups=(
+    [archive_group_name1]="
+        archive_name1
+        archive_name2
+    "
+    ...
+)
+```
+
+- ```app_group_name```/```archive_group_name``` - names shouldn't overlap with each other or other apps and archives. A suggestion would be to capitalize group names to avoid this issue. Names are also limited to the naming scheme of apps (no special characters, no spaces).
+- Adding to groups - Apps and app groups can be nested in appGroups, while archives and archive groups can be nested in archiveGroups.
 
 ## Event Functions
