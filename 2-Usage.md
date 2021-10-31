@@ -2,8 +2,9 @@
 
 Open a terminal in the linux-autosetup directory and run ```bash linux-autosetup.sh```. The user will be prompted to run with root priviliges if it is not run as root. Depending on what options are run with this script, it will prompt the user with a few options and be guided through the autosetup process with as minimal user input as possible.
 
-## Options
+If the user ever finds themself needing to exit the script, they can use the ```CTRL+C``` shortcut to abort.
 
+## Options
 ```bash linux-autosetup.sh --help``` provides some useful information on what options it can be run with:
 ```
 Usage:
