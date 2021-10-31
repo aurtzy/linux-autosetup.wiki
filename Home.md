@@ -1,8 +1,1 @@
-WIP
-# Table of Contents  
-_to-do: add subpages after writing everything_  
-- [Home](Home)  
-- [Setting Up](Setting-Up)  
-- [Usage](Usage)  
-
-# About  
+Linux-autosetup is a Bash script that attempts to alleviate and ease installation and backup processes through the use of config files, reducing downtime from pains like forgetting to install apps and backups on fresh installs or backing up files by following crude text documents. It aims to be as configurable as possible so that users can customize how and what they want to back up or install.
