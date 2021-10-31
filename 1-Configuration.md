@@ -28,7 +28,7 @@ Archive Config Options:
 - ```DEFAULT_ARCHIVE_BACKUP_TYPE``` defaults to ```"COPY"```. This is the default backup type used for archives that do not have a specified backup type. See the entry on ```"backup_type"``` in [Adding Archives](#adding-archives) for more information on this option.
 
 Miscellaneous Config Options:  
-- ```DUMP_DIR``` fallbacks to ```"./dump"```. This tells the script where to dump old backups.  
+- ```DUMP_DIR``` defaults to ```"./dump"```. This tells the script where to dump old backups.  
 ```"$HOME/.local/share/Trash/files/linux-autosetup/dump"``` is a viable alternative path if dumping to Trash is preferred.
 
 # Adding Apps
