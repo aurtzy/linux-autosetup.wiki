@@ -7,7 +7,9 @@ Linux-autosetup is a Bash script that attempts to alleviate and ease installatio
 - A Linux distribution
 
 ## Installation
-Extract the tar and place the linux-autosetup folder wherever you want.
+1. Head over to the [releases](https://github.com/aurtzy/linux-autosetup/releases) and download the latest stable release.
+2. Extract the .tar.xz tarball.
+3. Place the extracted linux-autosetup folder anywhere on your system that you feel comfortable navigating to in order to execute the script.
 
 ## Configuration
 Detailed documentation on how to set up a config file can be found in the [Configuration](./1-configuration) section of this wiki.
