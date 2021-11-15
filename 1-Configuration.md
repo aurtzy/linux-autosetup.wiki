@@ -14,7 +14,7 @@ App Config Options:
 ```""``` gives another pre-prompt for the user to choose one of the following:
   - ```"-1"``` - never install backups.
   - ```"1"``` - always install backups.
-  - ```"0"``` or otherwise - prompt user to install backups for every app with backups detected.
+  - ```"0"``` or otherwise - prompt user to install backups whenever installing an app with backups detected.
 - ```DEFAULT_APP_BACKUP_TYPE``` defaults to ```"COPY"```. This is the default backup type used for apps that do not have a specified backup type. See the entry on ```"backup_type"``` in [Adding Apps](#adding-apps) for more information on this option.
 - ```DEFAULT_APP_INSTALL_COMMAND``` should be set by the user. This is the default command used when the install_command parameter is omitted. See more information on how this can be set up in the ```"install_command"``` entry of [Adding Apps](#adding-apps).
 
@@ -30,8 +30,8 @@ If there is an option you would like to configure that was not shown here, there
 
 # Adding Apps
 App objects can be initialized by using the following command in the config file:  
-```App "app_name" "install_command" "backup_type" "backup_path1" "backup_path2" ...```
-**The only required parameter is ```"app_name"```. All other parameters can be omitted, or skipped by using an empty string ```""```.
+```App "app_name" "install_command" "backup_type" "backup_path1" "backup_path2" ...```  
+**The only required parameter is ```"app_name"```. All other parameters can be omitted, or skipped by using an empty string ```""```.**
 
 - ```"app_name"``` - name of the app. This can be anything that does not have special characters or spaces, which also means that the quotes are not required. The name should also be unique, not overlapping with any other app names. This is the string used as substitution for ```$app```, however, so be sure to provide the correct name if it is used for any commands (e.g ```apt install github-desktop``` might come from ```apt install "$app"```, ```App github-desktop```).
 - ```"install_command"``` - installation command used when installing app. If empty, the app defaults to ```DEFAULT_APP_INSTALL_COMMAND```. This string is evaluated as an actual command, so users can put virtually anything in this parameter, including calling script functions like appname.install (may be useful for things like making sure certain dependencies are installed before another command). The following are some script functions that may be of interest:
