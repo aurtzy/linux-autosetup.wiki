@@ -1,7 +1,7 @@
 *[Last edited for v2.0.0]*
 
 # Creating a Config File
-Configuration files should be located in the ./config directory. This script provides a few [examples](../../tree/stable/linux-autosetup/config) that may be useful for making your own, notable a template file if you'd like to start from scratch. The sections below describe what and how you can configure.  
+Configuration files should be located in the ./config directory. This script provides a few [examples](../tree/stable/linux-autosetup/config) that may be useful for making your own, notable a template file if you'd like to start from scratch. The sections below describe what and how you can configure.  
 
 Note that conig files are read as as actual Bash scripts, so you can add a .sh extension to your file if you'd like it to automatically recognize the syntax - this is not required, though.
 
@@ -91,9 +91,4 @@ It's recommended that you have at least some knowledge in Bash or programming in
 
 - ```on____``` functions - e.g ```onInstallApps```; these functions are initially empty. Users can utilize these functions to easily inject code they want to run at certain events. ```onInstallApps``` runs right before the autosetup begins installing apps, for example, while ```onBackupArchivesFinish``` will run after the autosetup finishes creating archive backups.  
 One particular use-case would be running an update with the package manager before installing apps using ```onInstallApps```.
-- ```archive___``` functions - e.g ```archiveCopy```; these functions have fallbacks. The template config shows these defaults if the user is interested in using these functions and would like a guide.
-  - Copy methods default to a tarball.
-  - Compression methods default to tar.xz compression.
-  - Encryption methods default to tar.xz compression and .gpg symmetric encryption. Please note that I found setting up .gpg encryption to be particularly finnicky due to acting differently from being used in a script (for some reason), which is something to keep in mind in case the same issue arises for you.
-
-  Please feel free to contact me if you think the defaults should be something else, especially if there is a better method to this odd gpg encryption "workaround" which also currently does not prompt for password confirmation...
+- ```archive___``` functions - e.g ```archiveCopy```; these functions have fallbacks. The template config [here](../blob/stable/linux-autosetup/config/) shows these defaults if the user is interested in using these functions and would like a guide.
