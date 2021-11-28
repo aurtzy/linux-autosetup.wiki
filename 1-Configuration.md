@@ -1,4 +1,4 @@
-*[Last edited for v2.0.0]*
+*[Last edited for v2.1.1]*
 
 # Creating a Config File
 Configuration files should be located in the ./config directory. This script provides a few [examples](../tree/stable/linux-autosetup/config) that may be useful for making your own, notable a template file if you'd like to start from scratch. The sections below describe what and how you can configure.  
@@ -91,4 +91,4 @@ It's recommended that you have at least some knowledge in Bash or programming in
 
 - ```on____``` functions - e.g ```onInstallApps```; these functions are initially empty. Users can utilize these functions to easily inject code they want to run at certain events. ```onInstallApps``` runs right before the autosetup begins installing apps, for example, while ```onBackupArchivesFinish``` will run after the autosetup finishes creating archive backups.  
 One particular use-case would be running an update with the package manager before installing apps using ```onInstallApps```.
-- ```archive___``` functions - e.g ```archiveCopy```; these functions have fallbacks. The template config [here](../blob/stable/linux-autosetup/config/) shows these defaults if the user is interested in using these functions and would like a guide.
+- ```archive___``` functions - e.g ```archiveCopy```; these functions have fallbacks. The template config [here](../blob/stable/linux-autosetup/config/template.sh) shows these defaults if the user is interested in using these functions and would like a guide.
